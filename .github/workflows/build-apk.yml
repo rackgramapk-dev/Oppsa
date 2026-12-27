@@ -45,6 +45,8 @@ jobs:
           sed -i '/^dependencies {/a\    implementation "com.google.firebase:firebase-messaging:24.1.0"' android/app/build.gradle
           cat "$M"
           grep -n "firebase-messaging" android/app/build.gradle
+      - name: Add ongoing-call notification and background mic fix
+        run: bash android-native/setup_call.sh
       - name: Add rackgram:// deep links (call answer, group open from notifications)
         run: |
           M=android/app/src/main/AndroidManifest.xml
