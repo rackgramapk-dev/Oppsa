@@ -1,5 +1,6 @@
 set -e
 python3 android-native/patch_www.py www/index.html
+python3 android-native/patch_ui.py www/index.html
 R=android/app/src/main/res
 mkdir -p $R/layout $R/drawable
 cp android-native/res/call_notif.xml $R/layout/
