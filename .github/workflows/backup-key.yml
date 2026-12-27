@@ -1,0 +1,18 @@
+name: Backup signing key
+on: workflow_dispatch
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          KEY: ${{ secrets.KEYSTORE_B64 }}
+          PASS: ${{ secrets.BACKUP_PASS }}
+        run: |
+          test -n "$KEY" || { echo "KEYSTORE_B64 secret missing"; exit 1; }
+          test ${#PASS} -ge 20 || { echo "BACKUP_PASS secret must be 20+ characters"; exit 1; }
+          echo "$KEY" | base64 -d | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:PASS -out rackgram-key.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: key-backup
+          path: rackgram-key.enc
+          retention-days: 1
