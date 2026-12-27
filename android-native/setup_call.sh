@@ -9,6 +9,7 @@ sed -i 's#<application#<uses-permission android:name="android.permission.FOREGRO
 sed -i 's#</application>#    <service android:name=".CallService" android:foregroundServiceType="microphone" android:exported="false" />\n    </application>#' $M
 
 # always sign with the fixed keystore (written later by the workflow), so updates install over the old app
+# version goes up with every build (setVersionCode is not touched by the workflow's "Set version" sed)
 cat >> android/app/build.gradle <<'GRADLE'
 
 android {
@@ -19,6 +20,11 @@ android {
             keyAlias "androiddebugkey"
             keyPassword "android"
         }
+    }
+    defaultConfig {
+        def run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int
+        setVersionCode(100 + run)
+        setVersionName("4." + run)
     }
 }
 GRADLE
