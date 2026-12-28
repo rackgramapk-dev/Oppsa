@@ -9,13 +9,6 @@ M=android/app/src/main/AndroidManifest.xml
 sed -i 's#<application#<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' $M
 sed -i 's#</application>#    <service android:name=".CallService" android:foregroundServiceType="microphone" android:exported="false" />\n    </application>#' $M
 
-# package name: the workflow copies our Java into com/rackgram/app, move it to the real package
-J=android/app/src/main/java/com/rackgram
-mkdir -p $J/social
-sed -i 's/com\.rackgram\.app/com.rackgram.social/g' $J/app/*.java www/index.html
-mv -f $J/app/*.java $J/social/
-rmdir $J/app
-
 # always sign with the fixed keystore (written later by the workflow), so updates install over the old app
 # version goes up with every build (setVersionCode is not touched by the workflow's "Set version" sed)
 cat >> android/app/build.gradle <<'GRADLE'
